@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise</title>
+
+  <!-- Fonts (allowed: Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- Decorative floating layer -->
+  <div class="floating" aria-hidden="true">
+    <div class="star s1"></div>
+    <div class="star s2"></div>
+    <div class="star s3"></div>
+    <div class="star s4"></div>
+  </div>
+
+  <!-- Bunting + streamers (more birthday decoration) -->
+  <div class="bunting" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="streamers" aria-hidden="true">
+    <span class="st s1"></span><span class="st s2"></span><span class="st s3"></span>
+    <span class="st s4"></span><span class="st s5"></span><span class="st s6"></span>
+  </div>
+
+  <div class="neon-banner" aria-hidden="true">
+    <div class="neon-text">HAPPY BIRTHDAY</div>
+    <div class="neon-sub">Let’s celebrate in full pink glow 🎀</div>
+  </div>
+
+  <div class="balloon-garland" aria-hidden="true"></div>
+  <div class="confetti-stream" aria-hidden="true"></div>
+
+  <canvas id="fireworks" class="fireworks" aria-hidden="true"></canvas>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <div id="confetti2" class="confetti confetti2" aria-hidden="true"></div>
+
+  <!-- Gift transition overlay (appears after fireworks finish) -->
+  <section id="giftSection" class="gift-section" aria-hidden="true">
+    <div class="gift-overlay" aria-hidden="true"></div>
+
+    <div class="gift-sparkles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span>
+    </div>
+
+    <div class="gift-wrap">
+      <h2 class="gift-heading">🎁 A Special Gift For You</h2>
+
+      <button id="openGiftBtn" class="btn btn-gift" type="button">
+        Open Your Gift ❤️
+      </button>
+
+      <div class="gift-box-area" aria-hidden="true">
+        <div class="gift-box-float" aria-hidden="true">
+          <div class="gift-glow"></div>
+
+          <div class="gift-box" id="giftBox">
+            <div class="gift-lid" id="giftLid">
+              <div class="lid-glass"></div>
+            </div>
+
+            <div class="gift-ribbon gift-ribbon--h" aria-hidden="true"></div>
+            <div class="gift-ribbon gift-ribbon--v" aria-hidden="true"></div>
+
+            <div class="gift-base">
+              <div class="base-glass"></div>
+              <div class="spark-emitter" id="sparkEmitter" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hearts -->
+      <div id="giftHearts" class="gift-hearts" aria-hidden="true"></div>
+
+      <!-- Confetti -->
+      <div id="giftConfetti" class="gift-confetti" aria-hidden="true"></div>
+
+      <!-- Letter -->
+      <article class="gift-letter-card" id="giftLetterCard" aria-hidden="true">
+        <div class="gift-letter-top">
+          <div class="gift-seal" aria-hidden="true">💌</div>
+          <div class="gift-letter-meta">
+            <div class="gift-letter-sign">With love</div>
+            <div class="gift-letter-date">Today • Always</div>
+          </div>
+        </div>
+
+        <pre class="gift-letter type" id="giftTyped" aria-label="Birthday letter"></pre>
+
+        <div class="gift-letter-footer">
+          <span class="gift-hand">— Your friend ❤️</span>
+        </div>
+      </article>
+
+      <!-- Final quote -->
+      <div id="giftFinal" class="gift-final" aria-hidden="true">
+        <div class="gift-quote glass card">
+          “Dream Big. Work Hard. Stay Humble. The Best Is Yet To Come. 🌟”
+        </div>
+        <div class="gift-footer">
+          Made with friendship, respect, and best wishes. ❤️
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating stars on celebrate -->
+  <div class="float-stars" aria-hidden="true"></div>
+
+  <!-- Balloon container -->
+  <div id="balloons" class="balloons" aria-hidden="true"></div>
+
+  <!-- Extra decoration: confetti “stars” burst layer -->
+  <div class="starburst" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- Sparkles -->
+  <div class="sparkles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Cake topper -->
+  <div class="cake-topper" aria-hidden="true">
+    <div class="candle c1"></div>
+    <div class="candle c2"></div>
+    <div class="candle c3"></div>
+    <div class="flame f1"></div>
+    <div class="flame f2"></div>
+    <div class="flame f3"></div>
+    <div class="cake-body"></div>
+    <div class="cake-shadow"></div>
+  </div>
+
+  <header class="hero" id="top">
+    <nav class="nav">
+      <div class="brand">
+        <span class="brand-badge">🎂</span>
+        <span class="brand-text">Birthday Surprise</span>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-chip" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle sound">
+          🔔 Sound: Off
+        </button>
+        <a class="nav-link" href="#final">Happy Wishes</a>
+      </div>
+    </nav>
+
+
+    <section class="hero-content">
+      <div class="hero-outer">
+        <div class="hero-inner">
+          <h1 class="hero-title" data-reveal="slide-up">
+            <span class="confetti-text">🎉 Happy Birthday! 🎂</span>
+          </h1>
+          <p class="hero-sub" data-reveal="fade-in">
+            Today is all about celebrating someone who makes life brighter just by being themselves.
+          </p>
+
+          <button class="btn btn-primary pulse" id="openSurprise" type="button" data-reveal="slide-up">
+            Open Your Surprise ✨
+          </button>
+
+          <div class="scroll-hint" data-reveal="fade-in">
+            <div class="scroll-dot"></div>
+            <span>Scroll for the sweet message</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <!-- Letter -->
+    <section class="section" id="letter">
+      <div class="container">
+        <div class="grid">
+          <div class="section-header" data-reveal="slide-up">
+            <div class="kicker">A birthday letter</div>
+            <h2 class="title">For my best friend</h2>
+            <p class="muted">A small tribute to the biggest kind of friend.</p>
+          </div>
+
+          <article class="glass card letter" data-reveal="fade-in">
+            <div class="letter-top">
+              <div class="seal" aria-hidden="true">🌸</div>
+              <div>
+                <div class="letter-sign"></div>
+                <div class="letter-date">Today • Always</div>
+              </div>
+            </div>
+
+            <pre class="type" id="typed" aria-label="Birthday letter">
+              
+            </pre>
+
+            <div class="letter-footer">
+              <span class="hand">— With love & best wishes</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Friendship cards -->
+    <section class="section" id="friendship">
+      <div class="container">
+          <div class="section-header" data-reveal="slide-up">
+            <div class="kicker">Little reminders</div>
+            <h2 class="title">You deserve the best</h2>
+            <p class="muted">Soft words. Strong energy. Keep shining.</p>
+          </div>
+
+          <div class="cards" id="friendCards" data-reveal="fade-in">
+            <div class="glass card float-card" style="--d:0ms">🌸 <span>Keep Smiling</span></div>
+            <div class="glass card float-card" style="--d:120ms">✨ <span>Stay Awesome</span></div>
+            <div class="glass card float-card" style="--d:240ms">🎯 <span>Chase Your Dreams</span></div>
+            <div class="glass card float-card" style="--d:360ms">💙 <span>Keep Shining</span></div>
+            <div class="glass card float-card" style="--d:480ms">🌈 <span>Enjoy Every Moment</span></div>
+            <div class="glass card float-card" style="--d:600ms">🎉 <span>Have the Best Birthday Ever</span></div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Wishes section -->
+    <section class="section" id="wishes">
+      <div class="container">
+        <div class="section-header" data-reveal="slide-up">
+          <div class="kicker">Birthday wishes</div>
+          <h2 class="title">May your day feel magical</h2>
+          <p class="muted">These are the words I hope land gently on your heart.</p>
+        </div>
+
+        <div class="quote-grid" data-reveal="fade-in">
+          <div class="glass card quote">“May happiness follow you wherever you go.”</div>
+          <div class="glass card quote">“May every dream become reality.”</div>
+          <div class="glass card quote">“Keep inspiring everyone around you.”</div>
+          <div class="glass card quote">“May every year be even better than the last.”</div>
+          <div class="glass card quote">“The world is brighter because you're in it.”</div>
+          <div class="glass card quote">“Good vibes, good health, and good fortune—always.”</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celebrate -->
+    <section class="section" id="celebrate">
+      <div class="container center">
+        <button class="btn btn-celebrate pulse-glow" id="celebrateBtn" type="button">
+          🎊 Celebrate! 🎊
+        </button>
+        <p class="muted center-note" data-reveal="fade-in">
+          Tap the button and enjoy confetti, fireworks, floating stars, and balloons.
+        </p>
+      </div>
+    </section>
+
+    <!-- Floating CTA (appears after scroll) -->
+    <div id="celebrateAgain" class="float-cta" aria-hidden="true">
+      <button class="float-cta-btn" type="button">🎉 Celebrate Again ✨</button>
+    </div>
+
+
+    <!-- Final -->
+    <section class="section final" id="final">
+      <div class="container">
+        <div class="final-wrap" data-reveal="slide-up">
+          <div class="final-quote glass card">
+            <div class="final-big">“Good friends make every journey brighter. Thank you for being one of them. Happy Birthday! 🎂✨”</div>
+            <div class="final-small">Wishing you endless happiness, success, and beautiful memories today and always.</div>
+            <div class="final-script"></div>
+          </div>
+
+          <div class="bottom-spacer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
